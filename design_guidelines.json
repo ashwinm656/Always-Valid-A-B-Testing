@@ -1,0 +1,123 @@
+{
+  "theme": "dark",
+  "typography": {
+    "strategy": "The 'Code UI / Quant Terminal' strategy. Monospace for data points and metrics to evoke a highly technical, precise environment. Crisp Sans for readability in tables and logs.",
+    "fonts": {
+      "headings": "IBM Plex Sans",
+      "body": "IBM Plex Sans",
+      "data_metrics": "JetBrains Mono",
+      "forbidden_fonts": ["Space Grotesk", "Inter"]
+    },
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl font-black tracking-tighter text-white",
+      "h2": "text-2xl sm:text-3xl font-semibold tracking-tight text-white",
+      "h3": "text-xl sm:text-2xl font-medium text-gray-200",
+      "h4": "text-lg font-medium text-gray-300",
+      "metric_large": "font-mono text-5xl font-bold tracking-tight",
+      "body": "text-base text-gray-400 leading-relaxed",
+      "label": "text-xs font-mono uppercase tracking-[0.2em] text-gray-500"
+    }
+  },
+  "colors": {
+    "archetype": "The Performance Pro / Terminal (Precision, Data-Dense, High-Contrast)",
+    "palette": {
+      "background": {
+        "base": "#050505",
+        "surface": "#121212",
+        "surface_hover": "#1A1A1A"
+      },
+      "text": {
+        "primary": "#FFFFFF",
+        "secondary": "#A1A1AA",
+        "muted": "#71717A"
+      },
+      "border": {
+        "default": "rgba(255, 255, 255, 0.1)",
+        "focus": "rgba(255, 255, 255, 0.3)"
+      },
+      "status": {
+        "clean_lift": "#10B981",
+        "null_noise": "#EAB308",
+        "interference": "#EF4444",
+        "neutral_stream": "#3B82F6"
+      }
+    },
+    "rules": [
+      "No generic full-screen gradients. Use pure blacks and dark grays tinted slightly blue.",
+      "Reserve high-saturation colors (Red, Yellow, Green, Blue) EXCLUSIVELY for data visualization, interference warnings, and status indicators.",
+      "Do NOT use teal green or teal blue (#1B93A4)."
+    ]
+  },
+  "visual_enhancers": {
+    "surfaces": [
+      "Grid Borders: Use the 'Technical Look'. Container should use border-collapse style layouts with 1px subtle borders (border-white/10). Expose the skeleton.",
+      "Data Cards: Flat solid background (#121212), crisp 1px border. NO soft drop shadows. Use 'Inner Glow' highlights (1px top/left inset border) if needed."
+    ],
+    "textures": "Include subtle ASCII or noise patterns in empty states. Avoid glassmorphism for this terminal to prevent visual refraction of dense data."
+  },
+  "grids_and_layouts": {
+    "strategy": "Mode B: High Density Grid (Dashboards/Analytics)",
+    "container": "w-full max-w-[1600px] mx-auto p-4 md:p-8",
+    "bento_spans": {
+      "control_panel": "col-span-full md:col-span-12 lg:col-span-3 (Left sidebar or top bar)",
+      "main_chart": "col-span-full md:col-span-12 lg:col-span-6 row-span-2",
+      "stat_cards": "col-span-full md:col-span-6 lg:col-span-3",
+      "log_feed": "col-span-full md:col-span-12 lg:col-span-3 row-span-2"
+    },
+    "spacing": "Tight gaps (gap-4 or gap-6) to maximize data density. Every pixel must be utilized. Use h-full on children.",
+    "alignment": "Left-align forms and tabular data. Center-align only major visual charts where applicable."
+  },
+  "component_strategy": {
+    "general": "Use pure HTML + Tailwind for structural layouts. Use Shadcn UI for interactive elements (Select, Buttons, Tabs) but strip rounded corners to a maximum of 4px (rounded-sm or rounded-none) for a sharper terminal look.",
+    "buttons": "Sharp edges, flat colors. Primary action should be high contrast (e.g., bg-white text-black hover:bg-gray-200).",
+    "cards": "Cardless or dense rectangular styles. Do not overuse standard Shadcn Card if it feels too soft.",
+    "charts": "Use Recharts. Crucial: Plot confidence sequence bands using <Area> chart with low opacity behind a <Line> chart for the estimate. Ensure contrast is high.",
+    "warning_banner": "For SUTVA violations/Interference. Must be high visibility (bg-red-950/50 border border-red-500 text-red-400)."
+  },
+  "motion": {
+    "interactions": "Minimalist. Use instant or very fast (100ms) transitions for hover states. Focus on data updating smoothly.",
+    "data_stream": "Animate incoming log feed items with a subtle fade-in and slide-down (framer-motion or simple CSS transition).",
+    "rules": "Respect prefers-reduced-motion. Do not use 'transition: all'."
+  },
+  "accessibility": {
+    "contrast": "Ensure minimum 4.5:1 for standard text. Chart lines must be distinguishable. Avoid relying solely on color for warnings (use icons + text).",
+    "interactive": "Hover states MUST explicitly set text color (e.g., hover:bg-gray-800 hover:text-white). Add data-testid attributes to all control panel buttons, dataset selectors, and major stat cards.",
+    "focus": "High contrast focus rings (focus:ring-2 focus:ring-white/50)."
+  },
+  "media": {
+    "icons": "Use @phosphor-icons/react (Duotone or Regular weight) for a distinct technical feel.",
+    "image_urls": {
+      "empty_state_bg": {
+        "url": "https://images.unsplash.com/photo-1641355262431-021a396d4fe5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODF8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGRhdGElMjB2aXN1YWxpemF0aW9uJTIwZGFya3xlbnwwfHx8fDE3ODQ3NjU0ODZ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Abstract dark wavy lines to use as a very low-opacity background (e.g., opacity-10) for loading states or empty state banners."
+      }
+    }
+  },
+  "libraries": {
+    "charts": "recharts (for mSPRT time series and confidence intervals)",
+    "icons": "@phosphor-icons/react",
+    "animations": "framer-motion (use sparingly for list transitions in the log feed)"
+  },
+  "instructions_to_main_agent": [
+    "Install required dependencies: yarn add @phosphor-icons/react recharts framer-motion",
+    "Create a dense, grid-based dashboard with a top/left control panel for dataset selection (Clean, Interference, Null) and playback controls.",
+    "Use Recharts to build the 'mSPRT vs Naive' comparison. You will need to overlay an Area chart (for the confidence sequence bounds) with a Line chart (for the point estimate).",
+    "In the Log Feed, utilize framer-motion's <AnimatePresence> to smoothly animate new incoming user events to give the 'Real-Time Streaming' feel.",
+    "Implement the Interference Warning as an absolute or fixed banner that only appears when 'Interference' dataset is active and the violation threshold is met.",
+    "Ensure the design remains strictly Dark Mode. Avoid rounded corners > 4px. Use JetBrains Mono for all numeric readouts.",
+    "Do NOT center align the app container. Ensure robust data-testids are present."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "You tend to converge toward generic outputs. Avoid the 'AI slop' aesthetic. Make creative, distinctive frontends.",
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy and crisp border contrasts instead of soft shadows.",
+    "You MUST NOT apply universal transition (transition: all). Always add transitions for specific interactive elements.",
+    "You MUST NOT center align the app container, i.e., do not add `.App { text-align: center; }` in the css file.",
+    "NEVER use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯 etc for icons.",
+    "Use 2-3x more spacing than feels comfortable, EXCEPT inside dense data tables/widgets where compact spacing is functional.",
+    "Prioritize using pre-existing components from src/components/ui when applicable.",
+    "Use `sonner` for toast notifications (located in /app/src/components/ui/sonner.jsx).",
+    "Remember this is a JS project, so provide code in .js / .jsx, not .tsx."
+  ]
+}
